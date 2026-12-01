@@ -1,3 +1,27 @@
+# Gradle
+.gradle/
+build/
+/build
+/captures/
+
+# Local config
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+
+# macOS
+.DS_Store
+
+# Native build
+.externalNativeBuild/
+.cxx/
+
+# Keystores (never commit these)
+*.jks
+*.keystore
+
 *.iml
 .gradle
 /local.properties
@@ -8,7 +32,6 @@
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
 .DS_Store
-/build
 /captures
 .externalNativeBuild
 .cxx
