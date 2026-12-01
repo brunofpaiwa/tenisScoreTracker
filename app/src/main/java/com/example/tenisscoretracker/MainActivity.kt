@@ -4,13 +4,12 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import com.example.tenisscoretracker.ui.scoreboard.ScoreboardContent
 import com.example.tenisscoretracker.ui.theme.TenisScoreTrackerTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,29 +18,53 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             TenisScoreTrackerTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                // For demonstration of Compose local state before wiring up ViewModel:
+                var p1Points by remember { mutableStateOf("0") }
+                var p2Points by remember { mutableStateOf("0") }
+                var p1Sets by remember { mutableIntStateOf(0) }
+                var p2Sets by remember { mutableIntStateOf(0) }
+
+                ScoreboardContent(
+                    player1Name = "Player 1",
+                    player1Points = p1Points,
+                    player1Sets = p1Sets,
+                    player2Name = "Player 2",
+                    player2Points = p2Points,
+                    player2Sets = p2Sets,
+                    matchStatus = "Match in progress",
+                    onPlayer1Point = {
+                        // Mutating Compose State automatically triggers Recomposition!
+                        p1Points = when (p1Points) {
+                            "0" -> "15"
+                            "15" -> "30"
+                            "30" -> "40"
+                            "40" -> {
+                                p1Sets++
+                                "0"
+                            }
+                            else -> "0"
+                        }
+                    },
+                    onPlayer2Point = {
+                        p2Points = when (p2Points) {
+                            "0" -> "15"
+                            "15" -> "30"
+                            "30" -> "40"
+                            "40" -> {
+                                p2Sets++
+                                "0"
+                            }
+                            else -> "0"
+                        }
+                    },
+                    onReset = {
+                        p1Points = "0"
+                        p2Points = "0"
+                        p1Sets = 0
+                        p2Sets = 0
+                    }
+                )
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello, my friend, $name!\n testing from Mac",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    TenisScoreTrackerTheme {
-        Greeting("Android")
     }
 }
